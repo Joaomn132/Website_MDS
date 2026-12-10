@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDS Trim Work | Remodeling & Home Improvement</title>
+
+  <!-- Google Fonts: Montserrat & Montserrat Alternates -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Aba esquerda com logo + navegação -->
+      <div class="nav-pill">
+        <a href="#home" class="brand-logo">
+          <img src="assets/icons/MDS_logo.jpeg" alt="MDS Trim Work Logo" />
+        </a>
+
+        <nav class="main-nav" aria-label="Main Navigation">
+          <a href="#portfolio">Portfolio</a>
+          <a href="#services">Services</a>
+          <a href="#areas">Service Areas</a>
+          <a href="#contact">Free Estimate</a>
+        </nav>
+      </div>
+
+      <!-- Ícones sociais à direita -->
+      <div class="social-links">
+        <a href="https://wa.me/12035550199" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <img src="assets/icons/Whats_logo.jpeg" alt="WhatsApp" />
+        </a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="assets/icons/Insta_logo.jpeg" alt="Instagram" />
+        </a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="assets/icons/Face_logo.jpeg" alt="Facebook" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Remodeling and<br />Home Improvement</h1>
+        <p class="hero-subtitle">
+          Kitchen, Cabinets, Fireplaces, TV Panels and More — We Make It Brand New
+        </p>
+        <a href="#contact" class="btn-gold">Request a Quote</a>
+      </div>
+    </section>
+
+    <!-- ================= STATS BAR ================= -->
+    <section class="stats-section" aria-label="Company Highlights">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number">20+</span>
+          <span class="stat-label">Years Serving Families</span>
+        </div>
+
+        <div class="stat-divider" aria-hidden="true"></div>
+
+        <div class="stat-item">
+          <span class="stat-number">150+</span>
+          <span class="stat-label">Satisfied Clients</span>
+        </div>
+
+        <div class="stat-divider" aria-hidden="true"></div>
+
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Custom Craftsmanship</span>
+        </div>
+      </div>
+    </section>
+
+     <!-- ================= FUNDO OFF-WHITE CONTÍNUO ================= -->
+    <div class="light-canvas">
+
+      <!-- Faixa com gradiente suave do Portfólio até depois de "Now, It Is Time To Serve You" -->
+      <div class="portfolio-gradient-zone">
+        <!-- ================= PORTFOLIO (BENTO GRID) ================= -->
+        <section id="portfolio" class="portfolio-section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">Our Portfolio</span>
+              <h2 class="section-title">Craftsmanship in Every Detail</h2>
+            </div>
+
+            <div class="portfolio-bento">
+              <!-- Linha 1: 3 fotos verticais iguais -->
+              <div class="bento-row bento-row-1">
+                <div class="bento-card">
+                  <img src="assets/images/Armarios.jpeg" alt="Custom white kitchen cabinets" loading="lazy" />
+                </div>
+                <div class="bento-card">
+                  <img src="assets/images/Luminaria.jpeg" alt="Staircase with modern chandelier" loading="lazy" />
+                </div>
+                <div class="bento-card">
+                  <img src="assets/images/Lareira.jpeg" alt="Custom fireplace and wood ceiling trim" loading="lazy" />
+                </div>
+              </div>
+
+              <!-- Linha 2: 1 foto larga à esquerda + 1 menor à direita -->
+              <div class="bento-row bento-row-2">
+                <div class="bento-card">
+                  <img src="assets/images/Janelas.jpeg" alt="Bay window trim and hardwood flooring" loading="lazy" />
+                </div>
+                <div class="bento-card">
+                  <img src="assets/images/Banheiro.jpeg" alt="Custom marble tiled shower" loading="lazy" />
+                </div>
+              </div>
+
+              <!-- Linha 3: 1 foto panorâmica + botão vertical VIEW MORE -->
+              <div class="bento-row bento-row-3">
+                <div class="bento-card">
+                  <img src="assets/images/Armario_baixo.jpeg" alt="Built-in window seat and custom shelving" loading="lazy" />
+                </div>
+
+                <a href="#contact" class="bento-view-more" aria-label="View more projects">
+                  <span class="view-more-label">VIEW MORE</span>
+                  <span class="view-more-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="container">
+          <h2 class="areas-lead-title">
+            Now, It Is Time To<br />
+            Serve <span class="text-gold-highlight">You</span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- ================= AREAS WE SERVE ================= -->
+      <section id="areas" class="areas-section">
+        <div class="container">
+          <div class="areas-card">
+            <!-- Coluna Esquerda: Título + Cidades -->
+            <div class="areas-info">
+              <h3 class="areas-card-title">Areas We Serve</h3>
+              <p class="areas-card-subtitle">
+                Bringing expert trim work and home improvement right to your door.
+                Explore the cities and communities we proudly serve.
+              </p>
+
+              <ul class="cities-grid">
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Danbury</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Ridgefield</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Stamford</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Westport</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Greenwich</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>White Plains</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Norwalk</span>
+                </li>
+                <li class="city-pill">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Brewster</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Coluna Direita: Container pronto para o Leaflet.js -->
+            <div class="areas-map-wrapper">
+              <div id="service-map" class="service-map" aria-label="Service coverage map">
+                <!-- O Leaflet.js vai renderizar o mapa aqui -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT / ESTIMATE FORM ================= -->
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <h2 class="contact-lead-title">Ready to Transform Your Home?</h2>
+        </div>
+
+        <div class="contact-sheet">
+          <div class="container">
+            <div class="contact-grid">
+              <!-- Coluna Esquerda: Informações de Contato -->
+              <div class="contact-info">
+                <span class="contact-eyebrow">Get in Touch</span>
+                <div class="contact-divider"></div>
+
+                <p class="contact-description">
+                  Tell us about your project and we’ll get back to you within 24 hours
+                  with a free, no-obligation estimate.
+                </p>
+
+                <div class="contact-divider"></div>
+
+                <ul class="contact-list">
+                  <li>
+                    <a href="https://wa.me/12035550199" target="_blank" rel="noopener" class="contact-item">
+                      <img src="assets/icons/Whats_logo.jpeg" alt="WhatsApp" class="contact-icon" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="tel:+12035550199" class="contact-item">
+                      <img src="assets/icons/Phone_logo.jpeg" alt="Phone" class="contact-icon" />
+                      <span>(203) 555-0199</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="mailto:contact@mdstrimwork.com" class="contact-item">
+                      <img src="assets/icons/Email_logo.jpeg" alt="Email" class="contact-icon" />
+                      <span>contact@mdstrimwork.com</span>
+                    </a>
+                  </li>
+                  <li class="contact-item">
+                    <img src="assets/icons/Clock_logo.jpeg" alt="Business Hours" class="contact-icon" />
+                    <span>Mon – Sat: 8am – 6pm</span>
+                  </li>
+                </ul>
+
+                <div class="contact-divider"></div>
+              </div>
+
+              <!-- Coluna Direita: Formulário -->
+              <form id="estimate-form" class="contact-form" action="#" method="POST">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input
+                      type="text"
+                      id="full-name"
+                      name="name"
+                      placeholder="John Smith"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="(203) 555-0199"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="name@email.com"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="zip">ZIP Code</label>
+                    <input
+                      type="text"
+                      id="zip"
+                      name="zip"
+                      placeholder="06810"
+                      maxlength="10"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="service">Service Needed</label>
+                  <div class="select-wrapper">
+                    <select id="service" name="service" required>
+                      <option value="" disabled selected>Select a service...</option>
+                      <option value="trim-molding">Trim Work &amp; Crown Molding</option>
+                      <option value="kitchen-cabinets">Kitchen &amp; Cabinets</option>
+                      <option value="fireplaces-tv">Fireplaces &amp; TV Panels</option>
+                      <option value="staircases">Staircases &amp; Wainscoting</option>
+                      <option value="remodeling">Full Home Remodeling</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="details">Project Details</label>
+                  <textarea
+                    id="details"
+                    name="details"
+                    rows="5"
+                    placeholder="Tell us about your space, ideas, or preferred timeline..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Request Free Estimate</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-badge">Licensed &amp; Insured &middot; Serving CT &amp; NY</p>
+      <p class="footer-copy">&copy; 2026 MDS Trim Work. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet.js Script -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
