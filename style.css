@@ -709,13 +709,26 @@ main {
   font-weight: 600;
   white-space: nowrap;
   border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
   box-shadow: 0 4px 12px rgba(184, 138, 68, 0.2);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.25s ease;
 }
 
 .city-pill:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(184, 138, 68, 0.3);
+}
+
+.city-pill:focus-visible {
+  outline: 2px solid var(--gold-main);
+  outline-offset: 3px;
+}
+
+.city-pill.is-active {
+  background: linear-gradient(135deg, #1c1814 0%, #2b2622 100%);
+  color: var(--gold-light);
+  box-shadow: 0 6px 18px rgba(28, 24, 20, 0.28), inset 0 0 0 1.5px rgba(212, 150, 67, 0.7);
 }
 
 .city-pill .pin-icon {
@@ -725,6 +738,11 @@ main {
   height: 17px;
   color: var(--bg-white);
   flex-shrink: 0;
+  transition: color 0.25s ease;
+}
+
+.city-pill.is-active .pin-icon {
+  color: var(--gold-warm);
 }
 
 /* Container do Mapa (Leaflet.js) */
@@ -737,9 +755,234 @@ main {
   height: 420px;
   border-radius: 18px;
   overflow: hidden;
-  background-color: #ebe6dd; /* Placeholder suave até ativar o Leaflet */
-  border: 1px solid var(--border-light);
+  background-color: #ebe6dd;
+  border: 1.5px solid rgba(184, 138, 68, 0.35);
+  box-shadow: 0 10px 26px rgba(28, 24, 20, 0.12);
   z-index: 1; /* Evita que os controles do Leaflet fiquem sobre o header fixo */
+  font-family: var(--font-body);
+}
+
+/* Filtro suave para harmonizar o mapa OpenStreetMap com o off-white/champanhe do site */
+.service-map .leaflet-tile-pane {
+  filter: grayscale(65%) sepia(32%) brightness(102%) contrast(94%) hue-rotate(-8deg);
+}
+
+/* Controles de zoom e botões customizados na paleta escuro + dourado */
+.service-map .leaflet-bar {
+  border: 1px solid rgba(212, 150, 67, 0.45);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(22, 20, 18, 0.22);
+}
+
+.service-map .leaflet-bar a {
+  background-color: var(--bg-card-dark);
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(212, 150, 67, 0.22);
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.service-map .leaflet-bar a:last-child {
+  border-bottom: none;
+}
+
+.service-map .leaflet-bar a:hover,
+.service-map .leaflet-bar a:focus-visible {
+  background-color: var(--gold-main);
+  color: var(--bg-card-dark);
+}
+
+.service-map .leaflet-bar a.leaflet-disabled {
+  background-color: #24201c;
+  color: var(--text-muted);
+}
+
+/* Botão rápido para alternar entre Danbury e todas as áreas */
+.map-view-control {
+  display: flex;
+  gap: 6px;
+}
+
+.map-view-btn {
+  padding: 7px 12px;
+  border: 1px solid rgba(212, 150, 67, 0.5);
+  border-radius: 999px;
+  background-color: rgba(22, 20, 18, 0.92);
+  color: var(--gold-light);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(22, 20, 18, 0.24);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.map-view-btn:hover {
+  background-color: var(--gold-main);
+  color: var(--bg-card-dark);
+  transform: translateY(-1px);
+}
+
+/* Marcadores customizados */
+.mds-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.mds-marker {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #d49643 0%, #f2cd99 100%);
+  border: 2px solid var(--bg-card-dark);
+  box-shadow: 0 5px 14px rgba(22, 20, 18, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mds-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--bg-card-dark);
+  transform: translate(-50%, -50%);
+}
+
+.mds-marker.is-active {
+  background: linear-gradient(135deg, #1c1814 0%, #2b2622 100%);
+  border-color: var(--gold-warm);
+  transform: rotate(-45deg) scale(1.18);
+  box-shadow: 0 8px 20px rgba(22, 20, 18, 0.45);
+}
+
+.mds-marker.is-active::after {
+  background-color: var(--gold-warm);
+}
+
+.mds-marker-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(212, 150, 67, 0.32);
+  transform: translate(-50%, -50%);
+  animation: mapPinPulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mapPinPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Popups estilizados na paleta do site */
+.service-map .leaflet-popup-content-wrapper {
+  background-color: var(--bg-card-dark);
+  color: var(--text-light);
+  border: 1px solid rgba(212, 150, 67, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(16, 16, 16, 0.4);
+  padding: 2px;
+}
+
+.service-map .leaflet-popup-tip {
+  background-color: var(--bg-card-dark);
+  border: 1px solid rgba(212, 150, 67, 0.45);
+}
+
+.service-map .leaflet-popup-close-button {
+  color: var(--gold-champagne);
+  top: 8px;
+  right: 8px;
+  font-size: 18px;
+}
+
+.service-map .leaflet-popup-close-button:hover {
+  color: var(--gold-warm);
+}
+
+.service-map .leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: var(--font-body);
+}
+
+.map-popup {
+  min-width: 175px;
+}
+
+.map-popup-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-warm);
+  margin-bottom: 4px;
+}
+
+.map-popup-title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--bg-white);
+  margin-bottom: 4px;
+}
+
+.map-popup-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(247, 245, 240, 0.82);
+  margin-bottom: 10px;
+}
+
+.map-popup-cta {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--gold-gradient);
+  color: var(--text-dark) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.map-popup-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Atribuição discreta combinando com o card */
+.service-map .leaflet-control-attribution {
+  background: rgba(247, 245, 240, 0.86);
+  color: var(--text-taupe);
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-top-left-radius: 8px;
+}
+
+.service-map .leaflet-control-attribution a {
+  color: var(--gold-rich);
 }
 
 /* ================= RESPONSIVO (AREAS) ================= */
