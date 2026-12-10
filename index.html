@@ -106,31 +106,85 @@
             <div class="portfolio-bento">
               <!-- Linha 1: 3 fotos verticais iguais -->
               <div class="bento-row bento-row-1">
-                <div class="bento-card">
+                <div
+                  class="bento-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View project: Custom Kitchen Cabinets"
+                  data-title="Custom Kitchen Cabinets"
+                  data-location="Danbury, CT"
+                  data-description="Shaker-style white kitchen cabinetry finished with seamless crown molding, matte black hardware, and precision alignment."
+                >
                   <img src="assets/images/Armarios.jpeg" alt="Custom white kitchen cabinets" loading="lazy" />
+                  <span class="bento-zoom-hint" aria-hidden="true">View Details</span>
                 </div>
-                <div class="bento-card">
+                <div
+                  class="bento-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View project: Staircase & Foyer Trim"
+                  data-title="Staircase & Foyer Trim"
+                  data-location="Ridgefield, CT"
+                  data-description="Two-story foyer upgrade featuring custom wood handrails, matte black iron balusters, crisp newel posts, and crown molding."
+                >
                   <img src="assets/images/Luminaria.jpeg" alt="Staircase with modern chandelier" loading="lazy" />
+                  <span class="bento-zoom-hint" aria-hidden="true">View Details</span>
                 </div>
-                <div class="bento-card">
+                <div
+                  class="bento-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View project: Fireplace Mantel & Built-Ins"
+                  data-title="Fireplace Mantel & Built-Ins"
+                  data-location="Greenwich, CT"
+                  data-description="Floor-to-ceiling paneled fireplace surround flanked by illuminated custom shelving, paired with tongue-and-groove wood ceiling trim."
+                >
                   <img src="assets/images/Lareira.jpeg" alt="Custom fireplace and wood ceiling trim" loading="lazy" />
+                  <span class="bento-zoom-hint" aria-hidden="true">View Details</span>
                 </div>
               </div>
 
               <!-- Linha 2: 1 foto larga à esquerda + 1 menor à direita -->
               <div class="bento-row bento-row-2">
-                <div class="bento-card">
+                <div
+                  class="bento-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View project: Window Frame & Trim"
+                  data-title="Window Frame & Trim"
+                  data-location="Westport, CT"
+                  data-description="Architectural bay window casings, custom header moldings, tall baseboards, and crown trim crafted for a timeless finish."
+                >
                   <img src="assets/images/Janelas.jpeg" alt="Bay window trim and hardwood flooring" loading="lazy" />
+                  <span class="bento-zoom-hint" aria-hidden="true">View Details</span>
                 </div>
-                <div class="bento-card">
+                <div
+                  class="bento-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View project: Marble Tile Shower Remodel"
+                  data-title="Marble Tile Shower Remodel"
+                  data-location="Stamford, CT"
+                  data-description="Custom walk-in shower with dramatic veined marble slabs, built-in corner bench, recessed niche, and hexagonal mosaic flooring."
+                >
                   <img src="assets/images/Banheiro.jpeg" alt="Custom marble tiled shower" loading="lazy" />
+                  <span class="bento-zoom-hint" aria-hidden="true">View Details</span>
                 </div>
               </div>
 
               <!-- Linha 3: 1 foto panorâmica + botão vertical VIEW MORE -->
               <div class="bento-row bento-row-3">
-                <div class="bento-card">
+                <div
+                  class="bento-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View project: Built-In Window Bench & Shelving"
+                  data-title="Built-In Window Bench & Shelving"
+                  data-location="Norwalk, CT"
+                  data-description="Wall-to-wall custom shaker storage cabinets beneath a triple bay window, framed by symmetrical floor-to-ceiling display bookcases."
+                >
                   <img src="assets/images/Armario_baixo.jpeg" alt="Built-in window seat and custom shelving" loading="lazy" />
+                  <span class="bento-zoom-hint" aria-hidden="true">View Details</span>
                 </div>
 
                 <a href="#contact" class="bento-view-more" aria-label="View more projects">
@@ -374,6 +428,90 @@
       <p class="footer-copy">&copy; 2026 MDS Trim Work. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- ================= PORTFOLIO LIGHTBOX ================= -->
+  <div
+    id="portfolio-lightbox"
+    class="portfolio-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="lightbox-topbar">
+      <button
+        type="button"
+        class="lightbox-back-btn"
+        id="lightbox-close"
+        aria-label="Close project preview"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <div class="lightbox-controls" role="group" aria-label="Image zoom controls">
+        <button type="button" class="lightbox-zoom-btn" id="lightbox-zoom-out" aria-label="Zoom out" title="Zoom out">
+          &minus;
+        </button>
+        <button type="button" class="lightbox-zoom-level" id="lightbox-zoom-reset" aria-label="Reset zoom" title="Reset zoom">
+          100%
+        </button>
+        <button type="button" class="lightbox-zoom-btn" id="lightbox-zoom-in" aria-label="Zoom in" title="Zoom in">
+          +
+        </button>
+        <span class="lightbox-counter" id="lightbox-counter" aria-live="polite">1 / 6</span>
+      </div>
+    </div>
+
+    <div class="lightbox-stage">
+      <button
+        type="button"
+        class="lightbox-nav-btn lightbox-nav-prev"
+        id="lightbox-prev"
+        aria-label="Previous project"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="lightbox-frame" id="lightbox-frame">
+        <img
+          id="lightbox-image"
+          class="lightbox-image"
+          src=""
+          alt=""
+          draggable="false"
+        />
+
+        <div class="lightbox-location" id="lightbox-location">
+          <svg class="lightbox-location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span id="lightbox-location-text"></span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="lightbox-nav-btn lightbox-nav-next"
+        id="lightbox-next"
+        aria-label="Next project"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-caption">
+      <h3 class="lightbox-title" id="lightbox-title"></h3>
+      <p class="lightbox-description" id="lightbox-description"></p>
+    </div>
+  </div>
 
   <!-- Leaflet.js Script -->
   <script
