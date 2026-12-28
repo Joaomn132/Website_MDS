@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" type="image/x-icon" href="./assets/icons/TAB_logo.ico">
 
   <!-- Leaflet.js CSS -->
   <link
@@ -27,7 +28,7 @@
       <!-- Aba esquerda com logo + navegação -->
       <div class="nav-pill">
         <a href="#home" class="brand-logo">
-          <img src="assets/icons/MDS_logo.jpeg" alt="MDS Trim Work Logo" />
+          <img src="assets/icons/MDS_logo.png" alt="MDS Trim Work Logo" />
         </a>
 
         <nav class="main-nav" aria-label="Main Navigation">
@@ -309,21 +310,21 @@
 
                 <ul class="contact-list">
                   <li>
-                    <a href="https://wa.me/12035550199" target="_blank" rel="noopener" class="contact-item">
+                    <a href="https://wa.me/12035127691" target="_blank" rel="noopener" class="contact-item">
                       <img src="assets/icons/Whats_logo.jpeg" alt="WhatsApp" class="contact-icon" />
                       <span>Chat on WhatsApp</span>
                     </a>
                   </li>
                   <li>
-                    <a href="tel:+12035550199" class="contact-item">
+                    <a href="tel:+12035127691" class="contact-item">
                       <img src="assets/icons/Phone_logo.jpeg" alt="Phone" class="contact-icon" />
-                      <span>(203) 555-0199</span>
+                      <span>(203) 512-7691</span>
                     </a>
                   </li>
                   <li>
-                    <a href="mailto:contact@mdstrimwork.com" class="contact-item">
+                    <a href="mailto:jucyct@gmail.com" class="contact-item">
                       <img src="assets/icons/Email_logo.jpeg" alt="Email" class="contact-icon" />
-                      <span>contact@mdstrimwork.com</span>
+                      <span>jucyct@gmail.com</span>
                     </a>
                   </li>
                   <li class="contact-item">
@@ -336,7 +337,12 @@
               </div>
 
               <!-- Coluna Direita: Formulário -->
-              <form id="estimate-form" class="contact-form" action="#" method="POST">
+              <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="estimate-form">
+                <input type="hidden" name="access_key" value="68bf126d-ca3a-4f65-9eda-b9eea0e51f61">
+                <input type="hidden" name="subject" value="New Estimate Request - Website" />
+                <input type="hidden" name="from_name" value="MDS Website" />
+                <!-- Anti-spam (honeypot): fica invisível, robôs preenchem -->
+                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
                 <div class="form-row">
                   <div class="form-group">
                     <label for="full-name">Full Name</label>
