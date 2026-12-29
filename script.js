@@ -421,6 +421,17 @@ function initPortfolioLightbox() {
         openLightbox(index);
       }
     });
+
+    // Se existir algum link apontando para o ID deste card (ex: href="#bento-services"), abre o lightbox ao clicar
+    if (card.id) {
+      document.querySelectorAll(`a[href="#${card.id}"]`).forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          openLightbox(index);
+        });
+      });
+    }
   });
 
   // Botões principais
